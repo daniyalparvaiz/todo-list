@@ -1,5 +1,7 @@
-var array = []
+var array = JSON.parse(localStorage.getItem("key")) || []
 var updtitem = 2
+showlist()
+
 function addlist() {
     var todoinput = document.getElementById("userinput")
 
@@ -7,6 +9,7 @@ function addlist() {
         alert("Plz Write Something")
     } else {
         array.push(todoinput.value)
+        localStorage.setItem("key", JSON.stringify(array))
         todoinput.value = ""
         showlist()
     }
@@ -30,6 +33,7 @@ function showlist() {
 
 function dltlist(index) {
     array.splice(index, 1)
+    localStorage.setItem("key",JSON.stringify(array))
     showlist()
 }
 
@@ -59,6 +63,7 @@ function updatelist() {
         alert("Plz Update Something")
     } else {
         array.splice(updtitem, 1, editinput.value)
+        localStorage.setItem("key",JSON.stringify(array))
         showlist()
     }
 }
